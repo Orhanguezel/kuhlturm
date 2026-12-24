@@ -2,7 +2,7 @@
 // =============================================================
 
 import type { FastifyInstance } from "fastify";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { fromZodSchema } from "@ensotek/shared-backend/modules/_shared/swagger";
 import { serviceListQuerySchema } from "./validation";
 import {
   listServicesPublic,
@@ -21,7 +21,7 @@ export async function registerServices(app: FastifyInstance) {
     {
       config: { public: true },
       schema: {
-        querystring: zodToJsonSchema(serviceListQuerySchema, { target: "jsonSchema7", $refStrategy: "none" }),
+        querystring: fromZodSchema(serviceListQuerySchema, "ServiceListQuery"),
         tags: ["Services"],
         description: "Public service list",
       },
