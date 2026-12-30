@@ -1,3 +1,4 @@
+import { plainText } from '@/lib/plain-text';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Eye, FileText, Wrench } from 'lucide-react';
 import type { LibraryItem } from '@ensotek/core/types';
@@ -8,10 +9,6 @@ interface Props {
   title: string;
   subtitle: string;
   viewAllLabel: string;
-}
-
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 const TYPE_STYLES: Record<string, { label: string; className: string }> = {
@@ -61,7 +58,7 @@ export function LibrarySection({ items, locale, title, subtitle, viewAllLabel }:
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {items.map((item) => {
-            const excerpt = item.description ? stripHtml(item.description).slice(0, 160) : null;
+            const excerpt = item.description ? plainText(item.description).slice(0, 160) : null;
             const tags = item.tags ? item.tags.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 3) : [];
 
             return (

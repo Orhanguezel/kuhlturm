@@ -7,6 +7,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import type { Product } from '@ensotek/core/types';
+import { plainText } from '@/lib/plain-text';
 import { resolveMediaUrl } from '@/lib/media';
 
 interface Props {
@@ -102,7 +103,7 @@ export function ProductsCarousel({ products, locale, title, subtitle, viewAllLab
                     </h3>
                     {product.description && (
                       <p className="mt-1 text-sm text-slate-500 line-clamp-2">
-                        {product.description}
+                        {plainText(product.description)}
                       </p>
                     )}
                   </div>

@@ -7,6 +7,7 @@ import { PageBanner } from '@/components/ui/PageBanner';
 import { getProducts, getCategories } from '@ensotek/core/services';
 import type { Product, Category } from '@ensotek/core/types';
 import { apiFetchWithLocale } from '@/lib/api';
+import { plainText } from '@/lib/plain-text';
 import { resolveMediaUrl } from '@/lib/media';
 
 interface Props {
@@ -134,7 +135,7 @@ export default async function ProductsPage({ params, searchParams }: Props) {
                     </h2>
                     {product.description && (
                       <p className="mt-1 text-sm text-slate-500 line-clamp-2">
-                        {product.description}
+                        {plainText(product.description)}
                       </p>
                     )}
                     {product.product_code && (

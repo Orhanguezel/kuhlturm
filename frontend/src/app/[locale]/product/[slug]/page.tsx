@@ -11,6 +11,7 @@ import { getProductBySlug, getProducts, getSiteSetting } from '@ensotek/core/ser
 import type { Product } from '@ensotek/core/types';
 import { getProductBySlugWithLocale, getProductsWithLocale } from '@/lib/api';
 import { fetchSetting } from '@/i18n/server';
+import { plainText } from '@/lib/plain-text';
 import { resolveMediaUrl } from '@/lib/media';
 import { ProductGallery } from '@/components/sections/ProductGallery';
 import { ProductOfferButton } from '@/components/sections/ProductOfferButton';
@@ -266,7 +267,7 @@ export default async function ProductDetailPage({ params }: Props) {
                       {p.title}
                     </h3>
                     {p.description && (
-                      <p className="mt-1 text-sm text-slate-500 line-clamp-2">{p.description}</p>
+                      <p className="mt-1 text-sm text-slate-500 line-clamp-2">{plainText(p.description)}</p>
                     )}
                   </div>
                 </Link>
