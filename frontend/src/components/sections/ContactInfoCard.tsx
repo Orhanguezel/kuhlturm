@@ -1,16 +1,16 @@
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { whatsappLink } from '@ensotek/core/contact';
 
 export interface ContactInfo {
-  phones?: string[];
   phone?: string;
   phone_2?: string;
   phone_is_whatsapp?: boolean;
   phone_2_is_whatsapp?: boolean;
-  whatsappNumber?: string;
+  whatsapp?: string;
+  whatsapp_enabled?: boolean;
+  whatsapp_message?: string;
   email?: string;
-  companyName?: string;
   address?: string;
-  addressSecondary?: string;
   city?: string;
   country?: string;
   website?: string;
@@ -28,9 +28,8 @@ interface Props {
 }
 
 export function ContactInfoCard({ info, labels }: Props) {
-  const displayPhone = info.phones?.[0] || info.phone;
-  const whatsappRaw = info.whatsappNumber || (info.phone_2_is_whatsapp ? info.phone_2 : info.phone_is_whatsapp ? info.phone : undefined);
-  const cleanPhone = whatsappRaw?.replace(/\D/g, '').replace(/^00/, '');
+  const displayPhone = info.phone;
+  const whatsappHref = whatsappLink(info);
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col gap-4">
@@ -84,15 +83,15 @@ export function ContactInfoCard({ info, labels }: Props) {
               {labels.address}
             </p>
             <p className="text-sm text-slate-700">
-              {[info.address, info.addressSecondary, info.city, info.country].filter(Boolean).join(', ')}
+              {[info.address, info.city, info.country].filter(Boolean).join(', ')}
             </p>
           </div>
         </div>
       )}
 
-      {cleanPhone && (
+      {whatsappHref && (
         <a
-          href={`https://wa.me/${cleanPhone}`}
+          href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-1 flex items-center gap-2 px-4 py-2.5 bg-green-500 text-white text-sm font-semibold rounded-xl hover:bg-green-600 transition-colors justify-center"

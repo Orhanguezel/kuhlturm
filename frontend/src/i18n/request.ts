@@ -1,5 +1,6 @@
 import { getRequestConfig } from 'next-intl/server';
-import { getLocaleSettings } from './locale-settings';
+import { withSiteTexts } from '@ensotek/core/i18n';
+import { API_BASE_URL, getLocaleSettings } from './locale-settings';
 import { getLocaleMessages, hasLocale } from './locales';
 
 export default getRequestConfig(async ({ requestLocale }) => {
@@ -15,6 +16,6 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: getLocaleMessages(locale),
+    messages: await withSiteTexts(getLocaleMessages(locale), API_BASE_URL, locale),
   };
 });

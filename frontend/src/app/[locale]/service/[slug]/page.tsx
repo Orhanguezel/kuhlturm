@@ -12,6 +12,7 @@ import { getServiceBySlugWithLocale, getServicesWithLocale } from '@/lib/api';
 import { resolveMediaUrl } from '@/lib/media';
 import { fetchSetting } from '@/i18n/server';
 import { ServiceOfferButton } from '@/components/sections/ServiceOfferButton';
+import { whatsappNumber } from '@ensotek/core/contact';
 import { WhatsAppButton } from '@/components/sections/WhatsAppButton';
 import { ContactInfoCard, type ContactInfo } from '@/components/sections/ContactInfoCard';
 import { SocialShareCard } from '@/components/sections/SocialShareCard';
@@ -67,7 +68,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   // Contact info
   const contactInfoRaw = await fetchSetting('contact_info', locale, { revalidate: 3600 });
   const contactInfo: any = contactInfoRaw?.value || {};
-  const whatsappPhone = contactInfo.whatsappNumber || contactInfo.phones?.[0] || '';
+  const whatsappPhone = whatsappNumber(contactInfo);
   const waMessage = `Guten Tag! Ich möchte mehr über die Dienstleistung erfahren: ${service.name}. Bitte nehmen Sie Kontakt mit mir auf.`;
 
   // Build gallery: cover image first, then images array (string[])

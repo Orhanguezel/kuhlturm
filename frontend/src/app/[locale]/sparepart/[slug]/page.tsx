@@ -13,6 +13,7 @@ import { getProductBySlugWithLocale, getProductsWithLocale } from '@/lib/api';
 import { fetchSetting } from '@/i18n/server';
 import { resolveMediaUrl } from '@/lib/media';
 import { SparePartOfferButton } from '@/components/sections/SparePartOfferButton';
+import { whatsappNumber } from '@ensotek/core/contact';
 import { WhatsAppButton } from '@/components/sections/WhatsAppButton';
 import { ContactInfoCard, type ContactInfo } from '@/components/sections/ContactInfoCard';
 import { SocialShareCard } from '@/components/sections/SocialShareCard';
@@ -73,7 +74,7 @@ export default async function SparePartDetailPage({ params }: Props) {
   // Contact info
   const contactInfoRaw = await fetchSetting('contact_info', locale, { revalidate: 3600 });
   const contactInfo: any = contactInfoRaw?.value || {};
-  const whatsappPhone = contactInfo.whatsappNumber || (contactInfo.phone_2_is_whatsapp ? contactInfo.phone_2 : contactInfo.phone_is_whatsapp ? contactInfo.phone : '') || '';
+  const whatsappPhone = whatsappNumber(contactInfo);
   const waMessage = locale === 'en' ? `Hello! I need the spare part ${part.title}. Please send me a quotation.` : `Guten Tag! Ich benötige ein Ersatzteil: ${part.title}${part.product_code ? ` (Art.-Nr.: ${part.product_code})` : ''}. Bitte um Angebot.`;
 
   const galleryImages: string[] = [];

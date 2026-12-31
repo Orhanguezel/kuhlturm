@@ -6,16 +6,17 @@ import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Inter, Syne } from 'next/font/google';
 import { ClientToaster } from '@/components/ui/ClientToaster';
-import { AVAILABLE_LOCALES, getLocaleMessages } from '@/i18n/locales';
+import { AVAILABLE_LOCALES } from '@/i18n/locales';
 import { getLocaleSettings } from '@/i18n/locale-settings';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { FloatingWidgets } from '@/components/widgets/FloatingWidgets';
+import { whatsappLink } from '@ensotek/core/contact';
 import { WhatsAppFloating } from '@/components/widgets/WhatsAppFloating';
 import { getMenuItems, getFooterSections } from '@ensotek/core/services';
 import { API_BASE_URL } from '@/lib/utils';
@@ -125,7 +126,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const messages = getLocaleMessages(locale);
+  const messages = await getMessages({ locale });
 
   const [menuItems, footerSections, footerLinks, logoSetting, contactSetting, socialSetting, { activeLocales }, analyticsSetting] = await Promise.all([
     apiFetchWithLocale<MenuItem[]>('/menu_items', locale, { params: { location: 'header' } }).then(d => d ?? []),
@@ -172,7 +173,7 @@ export default async function LocaleLayout({
             contactInfo={contactInfo}
             socials={socials}
           />
-          <WhatsAppFloating number={contactInfo.whatsapp || contactInfo.phone_2} />
+          <WhatsAppFloating href={whatsappLink(contactInfo)} />
           <ScrollToTop />
           <ClientToaster />
         </NextIntlClientProvider>

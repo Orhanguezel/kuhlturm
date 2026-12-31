@@ -15,6 +15,7 @@ import { plainText } from '@/lib/plain-text';
 import { resolveMediaUrl } from '@/lib/media';
 import { ProductGallery } from '@/components/sections/ProductGallery';
 import { ProductOfferButton } from '@/components/sections/ProductOfferButton';
+import { whatsappNumber } from '@ensotek/core/contact';
 import { WhatsAppButton } from '@/components/sections/WhatsAppButton';
 import { ContactInfoCard, type ContactInfo } from '@/components/sections/ContactInfoCard';
 import { SocialShareCard } from '@/components/sections/SocialShareCard';
@@ -72,7 +73,7 @@ export default async function ProductDetailPage({ params }: Props) {
   // Contact info (for WhatsApp + ContactInfoCard)
   const contactInfoRaw = await fetchSetting('contact_info', locale, { revalidate: 3600 });
   const contactInfo: any = contactInfoRaw?.value || {};
-  const whatsappPhone = contactInfo.whatsappNumber || (contactInfo.phone_2_is_whatsapp ? contactInfo.phone_2 : contactInfo.phone_is_whatsapp ? contactInfo.phone : '') || '';
+  const whatsappPhone = whatsappNumber(contactInfo);
   const waMessage = locale === 'en' ? `Hello! I am interested in ${product.title}. Could you send me more information?` : `Guten Tag! Ich interessiere mich für das Produkt: ${product.title}. Könnten Sie mir bitte mehr Informationen geben?`;
 
   // Build gallery

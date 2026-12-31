@@ -296,7 +296,8 @@
     "errorEmail": "Please enter a valid email address.",
     "errorPhone": "Please enter a valid phone number.",
     "errorSubject": "Please enter a subject of at least 3 characters.",
-    "errorMessage": "Please enter a message of at least 10 characters."
+    "errorMessage": "Please enter a message of at least 10 characters.",
+    "factory": "Factory"
   },
   "faqs": {
     "title": "FAQ",

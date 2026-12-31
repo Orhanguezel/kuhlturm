@@ -296,7 +296,8 @@
     "errorEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "errorPhone": "Bitte geben Sie eine gültige Telefonnummer ein.",
     "errorSubject": "Betreff muss mindestens 3 Zeichen lang sein.",
-    "errorMessage": "Nachricht muss mindestens 10 Zeichen lang sein."
+    "errorMessage": "Nachricht muss mindestens 10 Zeichen lang sein.",
+    "factory": "Werk"
   },
   "faqs": {
     "title": "FAQ",

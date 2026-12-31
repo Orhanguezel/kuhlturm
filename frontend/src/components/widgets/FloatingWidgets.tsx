@@ -65,7 +65,7 @@ export function FloatingWidgets({ activeLocales = [], socials = {}, contactInfo 
     { key: 'facebook', icon: Facebook, url: socials?.facebook },
     { key: 'linkedin', icon: Linkedin, url: socials?.linkedin },
     { key: 'youtube', icon: Youtube, url: socials?.youtube },
-    { key: 'twitter', icon: Twitter, url: socials?.twitter },
+    { key: 'x', icon: Twitter, url: socials?.x },
   ].filter(s => s.url);
 
   return (

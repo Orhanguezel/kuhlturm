@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Mail, Phone, MapPin, Clock, Factory, MessageCircle } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { fetchSetting } from '@/i18n/server';
+import { phoneWhatsappLink } from '@ensotek/core/contact';
 import { ContactForm } from '@/components/sections/ContactForm';
 
 interface Props {
@@ -22,10 +23,13 @@ interface ContactInfo {
   email_2?: string;
   phone?: string;
   phone_2?: string;
+  phone_is_whatsapp?: boolean;
+  phone_2_is_whatsapp?: boolean;
   address?: string;
   address_label?: string;
   address_2?: string;
   address_2_label?: string;
+  factory_address?: string;
   city?: string;
   city_2?: string;
   country?: string;
@@ -62,8 +66,9 @@ export default async function ContactPage({ params }: Props) {
 
   const hasInfo = !!(info.email || info.phone || info.address);
 
+  const address2 = info.address_2 || info.factory_address;
   const map1Url = buildMapEmbedUrl(info.maps_lat, info.maps_lng, info.address);
-  const map2Url = buildMapEmbedUrl(info.maps_lat_2, info.maps_lng_2, info.address_2);
+  const map2Url = buildMapEmbedUrl(info.maps_lat_2, info.maps_lng_2, address2);
 
   return (
     <main>
@@ -140,15 +145,17 @@ export default async function ContactPage({ params }: Props) {
                         >
                           {info.phone}
                         </a>
-                        <a
-                          href={`https://wa.me/${info.phone.replace(/[\s\-\(\)]/g, '')}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-green-600 hover:text-green-700 transition-colors"
-                          title="WhatsApp"
-                        >
-                          <MessageCircle size={16} />
-                        </a>
+                        {phoneWhatsappLink(info, 'phone') && (
+                          <a
+                            href={phoneWhatsappLink(info, 'phone')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-green-600 hover:text-green-700 transition-colors"
+                            title="WhatsApp"
+                          >
+                            <MessageCircle size={16} />
+                          </a>
+                        )}
                       </div>
                       {info.phone_2 && (
                         <div className="flex items-center gap-2 mt-0.5">
@@ -158,15 +165,17 @@ export default async function ContactPage({ params }: Props) {
                           >
                             {info.phone_2}
                           </a>
-                          <a
-                            href={`https://wa.me/${info.phone_2.replace(/[\s\-\(\)]/g, '')}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-green-600 hover:text-green-700 transition-colors"
-                            title="WhatsApp"
-                          >
-                            <MessageCircle size={16} />
-                          </a>
+                          {phoneWhatsappLink(info, 'phone_2') && (
+                            <a
+                              href={phoneWhatsappLink(info, 'phone_2')}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-green-600 hover:text-green-700 transition-colors"
+                              title="WhatsApp"
+                            >
+                              <MessageCircle size={16} />
+                            </a>
+                          )}
                         </div>
                       )}
                     </div>
@@ -189,16 +198,16 @@ export default async function ContactPage({ params }: Props) {
                 )}
 
                 {/* Address 2 */}
-                {info.address_2 && (
+                {address2 && (
                   <div className="flex gap-4">
                     <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                       <Factory size={18} className="text-blue-600" />
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-0.5">
-                        {info.address_2_label || 'Werk'}
+                        {info.address_2_label || t('factory')}
                       </p>
-                      <p className="text-slate-800 font-medium text-sm">{info.address_2}</p>
+                      <p className="text-slate-800 font-medium text-sm">{address2}</p>
                     </div>
                   </div>
                 )}
@@ -265,11 +274,11 @@ export default async function ContactPage({ params }: Props) {
               <div>
                 <div className="bg-slate-900 text-white px-5 py-3 text-sm font-semibold uppercase tracking-wide flex items-center gap-2">
                   <MapPin size={16} />
-                  {info.address_label || 'Office'}
+                  {info.address_label || t('address')}
                 </div>
                 <iframe
                   src={map1Url}
-                  title={`${info.address_label || 'Office'} - ${info.company_name || 'Kühlturm'}`}
+                  title={`${info.address_label || t('address')} - ${info.company_name || 'Kühlturm'}`}
                   className="w-full border-0"
                   style={{ height: 400 }}
                   loading="lazy"
@@ -281,11 +290,11 @@ export default async function ContactPage({ params }: Props) {
               <div>
                 <div className="bg-slate-900 text-white px-5 py-3 text-sm font-semibold uppercase tracking-wide flex items-center gap-2">
                   <Factory size={16} />
-                  {info.address_2_label || 'Werk'}
+                  {info.address_2_label || t('factory')}
                 </div>
                 <iframe
                   src={map2Url}
-                  title={`${info.address_2_label || 'Factory'} - ${info.company_name || 'Kühlturm'}`}
+                  title={`${info.address_2_label || t('factory')} - ${info.company_name || 'Kühlturm'}`}
                   className="w-full border-0"
                   style={{ height: 400 }}
                   loading="lazy"

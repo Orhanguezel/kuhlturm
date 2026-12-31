@@ -81,8 +81,7 @@ export default async function HomePage({ params }: Props) {
       ? (libraryResult.value as LibraryItem[]).slice(0, 6)
       : [];
 
-  const contactInfo = contactInfoRaw?.value as { phones?: string[] } | null ?? null;
-  const phone = contactInfo?.phones?.[0] ?? null;
+  const phone = (contactInfoRaw?.value as { phone?: string } | null)?.phone;
 
   return (
     <main>
