@@ -1,3 +1,4 @@
+import { registerRateLimit, TRUST_PROXY } from '@ensotek/shared-backend/plugins/rateLimit';
 import { registerTanitioContent } from '@ensotek/shared-backend/integrations/tanitio';
 import { pool as contentPool } from './db/client';
 // =============================================================
@@ -46,6 +47,7 @@ export async function createApp() {
 
   const app = buildFastify({
     logger: env.NODE_ENV !== 'production',
+    trustProxy: TRUST_PROXY,
   }) as FastifyInstance;
 
   // shared-backend rotaları `fromZodSchema` ile JSON Schema üretir; Fastify'ın
@@ -70,6 +72,8 @@ export async function createApp() {
     ],
     exposedHeaders: ['x-total-count', 'content-range', 'range'],
   });
+
+  await registerRateLimit(app);
 
   // Swagger docs
   await app.register(fastifySwagger, {

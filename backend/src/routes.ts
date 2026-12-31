@@ -16,10 +16,7 @@ export async function registerAllRoutes(app: FastifyInstance) {
 
       api.addHook('onRequest', async (req, reply) => {
         if (req.url.startsWith('/api/admin')) return;
-        const ip =
-          (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0]?.trim() ??
-          req.socket?.remoteAddress ??
-          '';
+        const { ip } = req;
         if (!ip) return;
         if (env.AUDIT_EXCLUDE_IPS.includes(ip)) return;
         if (await isIpBlocked(ip)) {

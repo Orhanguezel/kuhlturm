@@ -9,7 +9,7 @@ import { createCatalogRequestPublic } from "./controller";
 export async function registerCatalog(app: FastifyInstance) {
   app.post(
     "/catalog-requests",
-    { config: { public: true } },
+    { config: { public: true, rateLimit: { max: 5, timeWindow: '1 minute' } } },
     createCatalogRequestPublic,
   );
 }
