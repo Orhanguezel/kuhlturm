@@ -1,8 +1,9 @@
 // Kuhlturm locale settings — delegates to @ensotek/core shared utility
 import { getRuntimeLocaleSettings } from '@ensotek/core/i18n';
+import { API_BASE_URL } from '@/lib/utils';
 import { AVAILABLE_LOCALES, FALLBACK_LOCALE } from './locales';
 
-export const API_BASE_URL = (typeof window === 'undefined' ? process.env.API_INTERNAL_URL : undefined) ?? process.env.NEXT_PUBLIC_API_URL ?? 'https://kuhlturm.com/api';
+export { API_BASE_URL };
 
 export { getRuntimeLocaleSettings };
 
