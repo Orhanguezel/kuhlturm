@@ -363,7 +363,7 @@
     "whyTitle": "Warum Kühlturm?",
     "benefit1": "Kostenlose und unverbindliche Erstberatung durch Experten",
     "benefit2": "Antwort innerhalb von 24 Stunden an Werktagen",
-    "benefit3": "Über 40 Jahre Erfahrung im Kühlturmbereich",
+    "benefit3": "Über {{experience_years}} Jahre Erfahrung im Kühlturmbereich",
     "quickContactTitle": "Lieber direkt sprechen?",
     "quickContactSubtitle": "Unser Team steht Ihnen auch per Telefon oder E-Mail zur Verfügung.",
     "quickContactLink": "Zur Kontaktseite"
