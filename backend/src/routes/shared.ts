@@ -20,7 +20,6 @@ import { registerNewsletter } from '@ensotek/shared-backend/modules/newsletter/r
 import { registerNotifications } from '@ensotek/shared-backend/modules/notifications/router';
 import { registerProducts } from '@/modules/products/router';
 import { registerReviews } from '@ensotek/shared-backend/modules/review/router';
-import { registerSupport } from '@ensotek/shared-backend/modules/support/router';
 import { registerOffer } from '@ensotek/shared-backend/modules/offer/router';
 import { registerAudit } from '@ensotek/shared-backend/modules/audit/router';
 import { registerTelegram } from '@ensotek/shared-backend/modules/telegram/router';
@@ -44,7 +43,6 @@ import { registerLibraryAdmin } from '@ensotek/shared-backend/modules/library/ad
 import { registerNewsletterAdmin } from '@ensotek/shared-backend/modules/newsletter/admin.routes';
 import { registerProductsAdmin } from '@/modules/products/admin.routes';
 import { registerReviewsAdmin } from '@ensotek/shared-backend/modules/review/admin.routes';
-import { registerSupportAdmin } from '@ensotek/shared-backend/modules/support/admin.routes';
 import { registerOfferAdmin } from '@ensotek/shared-backend/modules/offer/admin.routes';
 import { registerTelegramAdmin } from '@ensotek/shared-backend/modules/telegram/admin.routes';
 
@@ -133,7 +131,6 @@ export async function registerSharedPublic(api: FastifyInstance) {
   await registerNotifications(api);
   await registerProducts(api);
   await registerReviews(api);
-  await registerSupport(api);
   await registerTelegram(api);
   await registerOffer(api);
 }
@@ -158,7 +155,6 @@ export async function registerSharedAdmin(adminApi: FastifyInstance) {
   await adminApi.register(registerNewsletterAdmin);
   await adminApi.register(registerProductsAdmin);
   await adminApi.register(registerReviewsAdmin);
-  await adminApi.register(registerSupportAdmin);
   await adminApi.register(registerTelegramAdmin);
   await adminApi.register(registerOfferAdmin);
 
