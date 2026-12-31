@@ -167,14 +167,14 @@ export function Header({ menuItems = [], logoSrc }: HeaderProps) {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-5">
+            <nav className="hidden xl:flex items-center gap-5">
               {navItems.map((item) => (
                 <DropdownItem key={item.id} item={item} />
               ))}
             </nav>
 
             {/* Desktop actions */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-3">
               <LanguageSwitcher iconOnly />
               <button
                 type="button"
@@ -187,7 +187,7 @@ export function Header({ menuItems = [], logoSrc }: HeaderProps) {
 
             {/* Mobile burger */}
             <button
-              className="lg:hidden flex items-center justify-center h-9 w-9 rounded-md text-slate-600 hover:bg-slate-100 transition-colors"
+              className="xl:hidden flex items-center justify-center h-9 w-9 rounded-md text-slate-600 hover:bg-slate-100 transition-colors"
               onClick={() => setMobileOpen(true)}
               aria-label={locale === 'en' ? 'Open menu' : 'Menü öffnen'}
             >

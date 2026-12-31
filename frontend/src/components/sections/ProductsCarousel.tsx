@@ -5,7 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { CarouselControls } from './CarouselControls';
 import type { Product } from '@ensotek/core/types';
 import { plainText } from '@/lib/plain-text';
 import { resolveMediaUrl } from '@/lib/media';
@@ -117,37 +118,18 @@ export function ProductsCarousel({ products, locale, title, subtitle, viewAllLab
         <div className="flex items-center justify-between mt-8">
           <Link
             href={`/${locale}/product`}
-            className="md:hidden inline-flex items-center gap-1 text-sm font-semibold text-blue-600"
+            className="md:hidden inline-flex shrink-0 whitespace-nowrap items-center gap-1 text-sm font-semibold text-blue-600"
           >
             {viewAllLabel} <ArrowRight size={14} />
           </Link>
-          <div className="flex items-center gap-4 ml-auto">
-            <button
-              onClick={scrollPrev}
-              aria-label={locale === 'en' ? 'Previous' : 'Zurück'}
-              className="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:border-blue-400 hover:text-blue-600 transition-colors"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <div className="flex gap-1.5">
-              {scrollSnaps.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => scrollTo(i)}
-                  aria-label={`Slide ${i + 1}`}
-                  className="inline-flex h-8 w-8 items-center justify-center"
-                  aria-current={i === selectedIndex ? 'true' : undefined}
-                ><span className={`block h-2 rounded-full transition-all duration-300 ${i === selectedIndex ? 'w-6 bg-blue-600' : 'w-2 bg-slate-300'}`} /></button>
-              ))}
-            </div>
-            <button
-              onClick={scrollNext}
-              aria-label={locale === 'en' ? 'Next' : 'Weiter'}
-              className="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 hover:border-blue-400 hover:text-blue-600 transition-colors"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
+          <CarouselControls
+            locale={locale}
+            count={scrollSnaps.length}
+            selected={selectedIndex}
+            onPrev={scrollPrev}
+            onNext={scrollNext}
+            onSelect={scrollTo}
+          />
         </div>
       </div>
     </section>

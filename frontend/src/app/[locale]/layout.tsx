@@ -154,6 +154,14 @@ export default async function LocaleLayout({
     }
     return null;
   })();
+  // Koyu zemindeki altbilgi logosu: ayardaki `dark_url`, yoksa sitenin kendi logosunun koyu zemin sürümü.
+  const darkLogoSetting = (logoSetting?.value as { dark_url?: unknown } | null | undefined)?.dark_url;
+  const darkLogoSrc =
+    typeof darkLogoSetting === 'string' && darkLogoSetting.trim()
+      ? darkLogoSetting
+      : logoSrc === '/logo/ensotek-logo-main.png'
+        ? '/logo/ensotek-logo-dark-bg.png'
+        : logoSrc;
 
   const contactInfo = contactSetting?.value as any || {};
   const socials = socialSetting?.value as any || {};
@@ -168,7 +176,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header menuItems={menuItems} logoSrc={logoSrc} />
           {children}
-          <Footer locale={locale} footerSections={footerSections} footerLinks={footerLinks} logoSrc={logoSrc} />
+          <Footer locale={locale} footerSections={footerSections} footerLinks={footerLinks} logoSrc={darkLogoSrc} />
           <FloatingWidgets 
             activeLocales={activeLocales.map(code => ({ code, label: code.toUpperCase() }))}
             contactInfo={contactInfo}
