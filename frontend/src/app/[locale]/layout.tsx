@@ -178,8 +178,8 @@ export default async function LocaleLayout({
           <ScrollToTop />
           <ClientToaster />
         </NextIntlClientProvider>
+        {/^G-[A-Z0-9]+$/.test(measurementId) && <ConsentGate locale={locale}><LeadEvents measurementId={measurementId} locale={locale} /><GoogleAnalytics gaId={measurementId} /></ConsentGate>}
       </body>
-      {/^G-[A-Z0-9]+$/.test(measurementId) && <ConsentGate locale={locale}><LeadEvents measurementId={measurementId} locale={locale} /><GoogleAnalytics gaId={measurementId} /></ConsentGate>}
     </html>
   );
 }

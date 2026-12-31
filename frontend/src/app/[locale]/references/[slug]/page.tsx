@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLink, ArrowLeft } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
-import { getReferenceBySlug, getReferences } from '@ensotek/core/services';
+import { getReferenceBySlug, getReferences, parseCustomPageContent } from '@ensotek/core/services';
 import type { Reference } from '@ensotek/core/types';
 import { API_BASE_URL } from '@/lib/utils';
 import { resolveMediaUrl } from '@/lib/media';
@@ -97,7 +97,7 @@ export default async function ReferenceDetailPage({ params }: Props) {
               {ref.content && (
                 <div
                   className="prose prose-slate max-w-none"
-                  dangerouslySetInnerHTML={{ __html: ref.content }}
+                  dangerouslySetInnerHTML={{ __html: parseCustomPageContent(ref.content) }}
                 />
               )}
 
