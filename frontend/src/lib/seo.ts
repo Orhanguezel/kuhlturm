@@ -1,5 +1,6 @@
 import type { Metadata, MetadataRoute } from 'next';
 import { cache } from 'react';
+import { withoutBrandSuffix } from '@ensotek/core/seo-title';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
 import { fetchSetting } from '@/i18n/server';
 import { API_BASE_URL } from './utils';
@@ -71,7 +72,9 @@ export async function routeAlternates(locale: string, path: string): Promise<Met
 }
 export async function withRouteMetadata(metadata: Metadata, locale: string, path: string): Promise<Metadata> {
   const [alternates, siteName] = await Promise.all([routeAlternates(locale, path), getSiteName(locale)]);
-  return { ...metadata, alternates, openGraph: { siteName, ...metadata.openGraph, url: pageUrl(locale, path), locale: locale === 'de' ? 'de_DE' : 'en_GB' } };
+  // İçerik kayıtları ensotek.de ile ortaktır; sonlarındaki marka eki burada bu sitenin adıyla yinelenir.
+  const title = typeof metadata.title === 'string' ? { title: withoutBrandSuffix(metadata.title, [siteName, 'Ensotek']) } : {};
+  return { ...metadata, ...title, alternates, openGraph: { siteName, ...metadata.openGraph, url: pageUrl(locale, path), locale: locale === 'de' ? 'de_DE' : 'en_GB' } };
 }
 export async function detailSitemap(section: string): Promise<MetadataRoute.Sitemap> {
   const translations = await Promise.all(AVAILABLE_LOCALES.map(async locale => ({ locale, records: await getSeoRecords(section, locale) })));

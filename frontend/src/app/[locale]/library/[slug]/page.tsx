@@ -42,7 +42,7 @@ async function buildMetadata({ params }: Props): Promise<Metadata> {
   const item = await apiFetchWithLocale<any>(`/library/by-slug/${encodeURIComponent(slug)}`, locale, { strict: true });
   if (!item) return { title: 'Wissensdatenbank' };
   return {
-    title: `${item.name} | Wissensdatenbank | Kühlturm`,
+    title: item.name,
     description: (item as any).meta_description ?? (item as any).summary ?? undefined,
     keywords: (item as any).meta_keywords ?? undefined,
   };
