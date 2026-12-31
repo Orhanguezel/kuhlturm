@@ -1,9 +1,16 @@
 import type { Metadata, MetadataRoute } from 'next';
 import { cache } from 'react';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
+import { fetchSetting } from '@/i18n/server';
 import { API_BASE_URL } from './utils';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kuhlturm.com').replace(/\/$/, '');
+/** Yönetimdeki `seo` kaydının site adı; Google ve paylaşım kartları bunu gösterir. */
+export async function getSiteName(locale: string): Promise<string> {
+  const value = (await fetchSetting('seo', locale))?.value;
+  const name = value && typeof value === 'object' && !Array.isArray(value) ? value.site_name : null;
+  return typeof name === 'string' && name.trim() ? name.trim() : 'Kühlturm';
+}
 export type SeoRecord = { id: string; slug: string; locale?: string; updated_at?: string; created_at?: string; is_active?: boolean | number; is_published?: boolean | number; module_key?: string };
 const sources: Record<string, { endpoint: string; params?: Record<string, string> }> = {
   product: { endpoint: '/products', params: { item_type: 'product', is_active: '1' } },
@@ -63,8 +70,8 @@ export async function routeAlternates(locale: string, path: string): Promise<Met
   return { canonical: pageUrl(locale, path), ...(Object.keys(languages).length ? { languages } : {}) };
 }
 export async function withRouteMetadata(metadata: Metadata, locale: string, path: string): Promise<Metadata> {
-  const alternates = await routeAlternates(locale, path);
-  return { ...metadata, alternates, openGraph: { ...metadata.openGraph, url: pageUrl(locale, path), locale: locale === 'de' ? 'de_DE' : 'en_GB' } };
+  const [alternates, siteName] = await Promise.all([routeAlternates(locale, path), getSiteName(locale)]);
+  return { ...metadata, alternates, openGraph: { siteName, ...metadata.openGraph, url: pageUrl(locale, path), locale: locale === 'de' ? 'de_DE' : 'en_GB' } };
 }
 export async function detailSitemap(section: string): Promise<MetadataRoute.Sitemap> {
   const translations = await Promise.all(AVAILABLE_LOCALES.map(async locale => ({ locale, records: await getSeoRecords(section, locale) })));

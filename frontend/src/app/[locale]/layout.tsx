@@ -1,6 +1,6 @@
 import { LeadEvents } from '../../../../../packages/shared-ui/public/components/analytics/LeadEvents';
 import { StructuredData } from '@/components/ui/StructuredData';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, getSiteName } from '@/lib/seo';
 import { ConsentGate } from '../../../../../packages/shared-ui/public/components/analytics/ConsentGate';
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
@@ -128,7 +128,7 @@ export default async function LocaleLayout({
 
   const messages = await getMessages({ locale });
 
-  const [menuItems, footerSections, footerLinks, logoSetting, contactSetting, socialSetting, { activeLocales }, analyticsSetting] = await Promise.all([
+  const [menuItems, footerSections, footerLinks, logoSetting, contactSetting, socialSetting, { activeLocales }, analyticsSetting, siteName] = await Promise.all([
     apiFetchWithLocale<MenuItem[]>('/menu_items', locale, { params: { location: 'header' } }).then(d => d ?? []),
     apiFetchWithLocale<FooterSection[]>('/footer_sections', locale, { params: { is_active: true } }).then(d => d ?? []),
     apiFetchWithLocale<MenuItem[]>('/menu_items', locale, { params: { location: 'footer' } }).then(d => d ?? []),
@@ -137,6 +137,7 @@ export default async function LocaleLayout({
     fetchSetting('socials', locale, { revalidate: 3600 }),
     getLocaleSettings(),
     fetchSetting('kuhlturm_ga4_measurement_id', locale, { revalidate: 300 }),
+    getSiteName(locale),
   ]);
 
   const measurementId = typeof analyticsSetting?.value === 'string'
@@ -162,7 +163,7 @@ export default async function LocaleLayout({
       <body suppressHydrationWarning>
         <StructuredData data={{ '@context': 'https://schema.org', '@graph': [
           { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Ensotek', legalName: contactInfo.company_name || undefined, telephone: contactInfo.phone || undefined, email: contactInfo.email || undefined, sameAs: Object.values(socials).filter((value): value is string => typeof value === 'string' && /^https:\/\//.test(value)), url: 'https://ensotek.de', ...(logoSrc ? { logo: new URL(logoSrc, SITE_URL).href } : {}), brand: { '@type': 'Brand', name: 'Kühlturm' } },
-          { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'Kühlturm · Ensotek', inLanguage: locale, publisher: { '@id': `${SITE_URL}/#organization` } },
+          { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: siteName, inLanguage: locale, publisher: { '@id': `${SITE_URL}/#organization` } },
         ] }} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header menuItems={menuItems} logoSrc={logoSrc} />

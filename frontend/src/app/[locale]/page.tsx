@@ -17,7 +17,8 @@ import { fetchSetting } from '@/i18n/server';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return withRouteMetadata({ title: locale === 'en' ? 'Industrial Cooling Towers — Ensotek' : 'Industrielle Kühltürme — Ensotek' }, locale, '');
+  // Başlık ve açıklama yönetimdeki `seo` kaydından, düzenin varsayılanından gelir.
+  return withRouteMetadata({}, locale, '');
 }
 
 interface Props {
