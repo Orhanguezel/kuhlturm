@@ -100,9 +100,9 @@ export default async function LibraryDetailPage({ params }: Props) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
-        <div className="flex flex-col lg:flex-row gap-12 xl:gap-20">
+        <div className="grid gap-12 xl:gap-20 lg:grid-cols-[20rem_minmax(0,1fr)]">
           {/* MAIN ARTICLE CONTENT */}
-          <article className="flex-1 min-w-0 order-1 lg:order-2">
+          <article className="min-w-0 lg:col-start-2 lg:row-start-1">
             {/* Category & Badge */}
             <div className="flex flex-wrap items-center gap-4 mb-4">
                <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-extrabold uppercase tracking-widest">
@@ -200,8 +200,8 @@ export default async function LibraryDetailPage({ params }: Props) {
           </article>
 
           {/* Left column on desktop, last on mobile. It follows the article in the markup too: streamed first, it was drawn
-              at the top and then pushed away, a layout shift. */}
-          <aside className="lg:w-80 shrink-0 order-2 lg:order-1">
+              at the top and then pushed away. Fixed grid places keep the article still while this column arrives. */}
+          <aside className="lg:col-start-1 lg:row-start-1">
             <div className="sticky top-28 space-y-10">
               
               {/* Share Card */}
