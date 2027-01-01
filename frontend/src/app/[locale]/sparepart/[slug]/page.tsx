@@ -104,7 +104,7 @@ export default async function SparePartDetailPage({ params }: Props) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-start">
 
             {/* Image */}
-            <div className="sticky top-8">
+            <div className="lg:sticky lg:top-8">
               <div className="relative rounded-2xl overflow-hidden border border-slate-200 aspect-4/3 bg-slate-50">
                 {galleryImages.length > 0 ? (
                   <Image

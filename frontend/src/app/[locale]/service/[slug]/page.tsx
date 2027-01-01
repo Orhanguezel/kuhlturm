@@ -101,7 +101,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-start">
             {/* Image Gallery with Lightbox */}
-            <div className="sticky top-8">
+            <div className="lg:sticky lg:top-8">
               {galleryImages.length > 0 ? (
                 <ProductGallery images={galleryImages} alt={service.image_alt ?? service.name} />
               ) : (
