@@ -35,7 +35,7 @@ export default async function SparePartsPage({ params, searchParams }: Props) {
       params: {
         is_active: 1,
         item_type: 'sparepart',
-        limit: 60,
+        limit: 100,
       }
     }),
     apiFetchWithLocale<Category[]>('/categories', locale, {

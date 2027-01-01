@@ -70,6 +70,8 @@ export async function getListPageSeo(locale: string, page: string): Promise<List
 }
 /** Another language's slug would open a second copy of the page, or a 404; send it to this language's address. */
 export async function redirectToLocalizedSlug(section: string, locale: string, slug: string): Promise<void> {
+  const own = await getSeoRecords(section, locale);
+  if (own.some(record => record.slug === slug)) return;
   const records = await Promise.all(AVAILABLE_LOCALES.map(async other => [other, await getSeoRecords(section, other)] as const));
   const target = localizedSlug(Object.fromEntries(records), locale, slug);
   if (target) permanentRedirect(`/${locale}/${section}/${encodeURIComponent(target)}`);

@@ -34,7 +34,7 @@ export default async function ProductsPage({ params, searchParams }: Props) {
       params: {
         is_active: true,
         item_type: 'product',
-        limit: 60,
+        limit: 100,
       }
     }),
     apiFetchWithLocale<Category[]>('/categories', locale, {

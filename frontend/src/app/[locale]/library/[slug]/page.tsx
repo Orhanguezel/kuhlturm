@@ -101,84 +101,6 @@ export default async function LibraryDetailPage({ params }: Props) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
         <div className="flex flex-col lg:flex-row gap-12 xl:gap-20">
-          
-          {/* SIDEBAR (Desktop Left) - Mobile Bottom */}
-          <aside className="lg:w-80 shrink-0 order-2 lg:order-1">
-            <div className="sticky top-28 space-y-10">
-              
-              {/* Share Card */}
-              <SocialShareCard 
-                path={`/${locale}/library/${slug}`}
-                title={item.name ?? ''}
-                labels={{
-                  title: tCommon('shareTitle'),
-                  copyLink: tCommon('copyLink'),
-                  copied: tCommon('copied')
-                }}
-              />
-
-              {/* Other Articles List */}
-              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8">
-                <h3 className="font-display font-bold text-slate-900 mb-6 text-lg flex items-center gap-2">
-                  <BookOpen size={20} className="text-blue-600" />
-                  {locale === "en" ? "More articles" : "Weitere Artikel"}
-                </h3>
-                <nav className="space-y-1">
-                  {sidebarItems.map((sItem) => (
-                    <Link
-                      key={sItem.id}
-                      href={`/${locale}/library/${sItem.slug}`}
-                      className={`group flex items-start gap-3 p-3 rounded-xl transition-all ${
-                        sItem.slug === slug 
-                          ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' 
-                          : 'hover:bg-white border border-transparent hover:border-slate-200 text-slate-600 hover:text-blue-600'
-                      }`}
-                    >
-                      <div className={`mt-1 h-1.5 w-1.5 rounded-full shrink-0 ${sItem.slug === slug ? 'bg-white' : 'bg-slate-300 group-hover:bg-blue-600'}`} />
-                      <span className="text-sm font-semibold leading-snug line-clamp-2">{sItem.name}</span>
-                    </Link>
-                  ))}
-                </nav>
-                <div className="mt-8 pt-8 border-t border-slate-200">
-                   <Link href={`/${locale}/library`} className="flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors">
-                      <ChevronLeft size={16} />
-                      {locale === "en" ? "View all articles" : "Alle Beiträge ansehen"}
-                   </Link>
-                </div>
-              </div>
-
-              {/* Downloads Sidebar */}
-              {files.length > 0 && (
-                <div className="bg-blue-50/50 border border-blue-100 rounded-3xl p-6 md:p-8">
-                  <h3 className="font-display font-bold text-blue-900 mb-6 text-lg flex items-center gap-2">
-                    <Download size={20} className="text-blue-600" />
-                    {locale === "en" ? "Documents" : "Dokumente"}
-                  </h3>
-                  <div className="space-y-4">
-                    {files.map((file) => (
-                      <a
-                        key={file.id}
-                        href={resolveMediaUrl(file.file_url ?? file.file_public_url)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-4 group bg-white p-3 rounded-xl border border-blue-100/50 hover:border-blue-300 hover:shadow-md transition-all shadow-sm"
-                        download
-                      >
-                        <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                          <FileText size={20} />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 truncate">{file.name}</p>
-                          <p className="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">{formatBytes(file.size_bytes ?? 0)} • PDF</p>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </aside>
-
           {/* MAIN ARTICLE CONTENT */}
           <article className="flex-1 min-w-0 order-1 lg:order-2">
             {/* Category & Badge */}
@@ -276,6 +198,84 @@ export default async function LibraryDetailPage({ params }: Props) {
               </div>
             )}
           </article>
+
+          {/* Left column on desktop, last on mobile. It follows the article in the markup too: streamed first, it was drawn
+              at the top and then pushed away, a layout shift. */}
+          <aside className="lg:w-80 shrink-0 order-2 lg:order-1">
+            <div className="sticky top-28 space-y-10">
+              
+              {/* Share Card */}
+              <SocialShareCard 
+                path={`/${locale}/library/${slug}`}
+                title={item.name ?? ''}
+                labels={{
+                  title: tCommon('shareTitle'),
+                  copyLink: tCommon('copyLink'),
+                  copied: tCommon('copied')
+                }}
+              />
+
+              {/* Other Articles List */}
+              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8">
+                <h3 className="font-display font-bold text-slate-900 mb-6 text-lg flex items-center gap-2">
+                  <BookOpen size={20} className="text-blue-600" />
+                  {locale === "en" ? "More articles" : "Weitere Artikel"}
+                </h3>
+                <nav className="space-y-1">
+                  {sidebarItems.map((sItem) => (
+                    <Link
+                      key={sItem.id}
+                      href={`/${locale}/library/${sItem.slug}`}
+                      className={`group flex items-start gap-3 p-3 rounded-xl transition-all ${
+                        sItem.slug === slug 
+                          ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' 
+                          : 'hover:bg-white border border-transparent hover:border-slate-200 text-slate-600 hover:text-blue-600'
+                      }`}
+                    >
+                      <div className={`mt-1 h-1.5 w-1.5 rounded-full shrink-0 ${sItem.slug === slug ? 'bg-white' : 'bg-slate-300 group-hover:bg-blue-600'}`} />
+                      <span className="text-sm font-semibold leading-snug line-clamp-2">{sItem.name}</span>
+                    </Link>
+                  ))}
+                </nav>
+                <div className="mt-8 pt-8 border-t border-slate-200">
+                   <Link href={`/${locale}/library`} className="flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors">
+                      <ChevronLeft size={16} />
+                      {locale === "en" ? "View all articles" : "Alle Beiträge ansehen"}
+                   </Link>
+                </div>
+              </div>
+
+              {/* Downloads Sidebar */}
+              {files.length > 0 && (
+                <div className="bg-blue-50/50 border border-blue-100 rounded-3xl p-6 md:p-8">
+                  <h3 className="font-display font-bold text-blue-900 mb-6 text-lg flex items-center gap-2">
+                    <Download size={20} className="text-blue-600" />
+                    {locale === "en" ? "Documents" : "Dokumente"}
+                  </h3>
+                  <div className="space-y-4">
+                    {files.map((file) => (
+                      <a
+                        key={file.id}
+                        href={resolveMediaUrl(file.file_url ?? file.file_public_url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-4 group bg-white p-3 rounded-xl border border-blue-100/50 hover:border-blue-300 hover:shadow-md transition-all shadow-sm"
+                        download
+                      >
+                        <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                          <FileText size={20} />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-slate-900 truncate">{file.name}</p>
+                          <p className="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">{formatBytes(file.size_bytes ?? 0)} • PDF</p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </aside>
         </div>
       </div>
     </main>

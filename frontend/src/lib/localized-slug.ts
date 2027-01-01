@@ -10,10 +10,12 @@ export function localizedSlug(
   slug: string,
 ): string | null {
   const own = recordsByLocale[locale] ?? [];
-  if (own.some(record => record.slug === slug)) return null;
+  const wanted = slug.normalize('NFC');
+  const matches = (record: SlugRecord) => record.slug.normalize('NFC') === wanted;
+  if (own.some(matches)) return null;
   for (const [other, records] of Object.entries(recordsByLocale)) {
     if (other === locale) continue;
-    const source = records.find(record => record.slug === slug);
+    const source = records.find(matches);
     const target = source && own.find(record => record.id === source.id);
     if (target) return target.slug;
   }
