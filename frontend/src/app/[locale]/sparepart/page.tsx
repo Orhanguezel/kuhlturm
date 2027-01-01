@@ -1,13 +1,13 @@
-import { withRouteMetadata } from '@/lib/seo';
+import { getListPageSeo, withRouteMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Package, Hash } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
-import { getProducts, getCategories } from '@ensotek/core/services';
 import type { Product, Category } from '@ensotek/core/types';
 import { apiFetchWithLocale } from '@/lib/api';
+import { categoryFilter } from '@/lib/category-filter';
 import { plainText } from '@/lib/plain-text';
 import { resolveMediaUrl } from '@/lib/media';
 
@@ -28,13 +28,13 @@ export default async function SparePartsPage({ params, searchParams }: Props) {
 
   const t = await getTranslations('spareParts');
   const tCommon = await getTranslations('common');
+  const seo = await getListPageSeo(locale, 'sparepart');
 
   const [partsResult, categoriesResult] = await Promise.allSettled([
     apiFetchWithLocale<Product[]>('/products', locale, {
       params: {
         is_active: 1,
         item_type: 'sparepart',
-        ...(categorySlug ? { category_slug: categorySlug } : {}),
         limit: 60,
       }
     }),
@@ -46,27 +46,28 @@ export default async function SparePartsPage({ params, searchParams }: Props) {
     }),
   ]);
 
-  const parts: Product[] =
+  const allParts: Product[] =
     partsResult.status === 'fulfilled' && partsResult.value
       ? partsResult.value
       : [];
 
-  const categories: Category[] =
+  const allCategories: Category[] =
     categoriesResult.status === 'fulfilled' && categoriesResult.value ? categoriesResult.value : [];
+  const { categories, items: parts } = categoryFilter(allParts, allCategories, categorySlug);
 
   return (
     <main>
       <PageBanner
         locale={locale}
         breadcrumbs={[{ label: t('title') }]}
-        title={t('title')}
-        subtitle={t('subtitle')}
+        title={seo.heading ?? t('title')}
+        subtitle={seo.intro ?? t('subtitle')}
       />
 
       <section className="py-(--section-py) bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Category filter */}
-          {categories.length > 0 && (
+          {categories.length > 1 && (
             <div className="flex flex-wrap gap-2 mb-10">
               <Link
                 href={`/${locale}/sparepart`}

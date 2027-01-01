@@ -39,16 +39,6 @@ const nextConfig: NextConfig = {
       ...['regelmaessige-wartung-reparatur-kuehltuerme', 'cooling-tower-maintenance-repair'].map(slug => ({ source: `/${locale}/service/${slug}`, destination: `/${locale}/service/maintenance-repair`, permanent: true })),
     ]);
   },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        // Root `/` transparently serves the default locale without redirect
-        { source: '/', destination: '/de' },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
 
   experimental: {
     optimizePackageImports: ['lucide-react'],

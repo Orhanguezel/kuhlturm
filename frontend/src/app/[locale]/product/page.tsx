@@ -1,12 +1,12 @@
-import { withRouteMetadata } from '@/lib/seo';
+import { getListPageSeo, withRouteMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PageBanner } from '@/components/ui/PageBanner';
-import { getProducts, getCategories } from '@ensotek/core/services';
 import type { Product, Category } from '@ensotek/core/types';
 import { apiFetchWithLocale } from '@/lib/api';
+import { categoryFilter } from '@/lib/category-filter';
 import { plainText } from '@/lib/plain-text';
 import { resolveMediaUrl } from '@/lib/media';
 
@@ -27,13 +27,13 @@ export default async function ProductsPage({ params, searchParams }: Props) {
 
   const t = await getTranslations('products');
   const tCommon = await getTranslations('common');
+  const seo = await getListPageSeo(locale, 'product');
 
   const [productsResult, categoriesResult] = await Promise.allSettled([
     apiFetchWithLocale<Product[]>('/products', locale, {
       params: {
         is_active: true,
         item_type: 'product',
-        ...(categorySlug ? { category_slug: categorySlug } : {}),
         limit: 60,
       }
     }),
@@ -45,27 +45,28 @@ export default async function ProductsPage({ params, searchParams }: Props) {
     }),
   ]);
 
-  const products: Product[] =
+  const allProducts: Product[] =
     productsResult.status === 'fulfilled' && productsResult.value
       ? productsResult.value
       : [];
 
-  const categories: Category[] =
+  const allCategories: Category[] =
     categoriesResult.status === 'fulfilled' && categoriesResult.value ? categoriesResult.value : [];
+  const { categories, items: products } = categoryFilter(allProducts, allCategories, categorySlug);
 
   return (
     <main>
       <PageBanner
         locale={locale}
         breadcrumbs={[{ label: t('title') }]}
-        title={t('title')}
-        subtitle={tCommon('productsSubtitle') || 'Hochwertige Kühltürme und Komponenten für Industrie und Gewerbe'}
+        title={seo.heading ?? t('title')}
+        subtitle={seo.intro ?? (tCommon('productsSubtitle') || 'Hochwertige Kühltürme und Komponenten für Industrie und Gewerbe')}
       />
 
       <section className="py-(--section-py) bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Category filter */}
-          {categories.length > 0 && (
+          {categories.length > 1 && (
             <div className="flex flex-wrap gap-2 mb-10">
               <Link
                 href={`/${locale}/product`}
@@ -148,6 +149,12 @@ export default async function ProductsPage({ params, searchParams }: Props) {
                 </Link>
               ))}
             </div>
+          )}
+          {seo.body && !categorySlug && (
+            <div
+              className="prose prose-slate max-w-none mt-16 pt-12 border-t border-slate-200"
+              dangerouslySetInnerHTML={{ __html: seo.body }}
+            />
           )}
         </div>
       </section>

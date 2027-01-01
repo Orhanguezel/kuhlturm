@@ -1,4 +1,4 @@
-import { withRouteMetadata } from '@/lib/seo';
+import { getListPageSeo, withRouteMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
@@ -25,6 +25,7 @@ export default async function ServicesPage({ params }: Props) {
 
   const t = await getTranslations('services');
   const tCommon = await getTranslations('common');
+  const seo = await getListPageSeo(locale, 'service');
 
   const services: Service[] = await getServicesWithLocale(locale, {
     is_active: 1,
@@ -36,8 +37,8 @@ export default async function ServicesPage({ params }: Props) {
         locale={locale}
         homeLabel={tCommon('home')}
         breadcrumbs={[{ label: t('title') }]}
-        title={t('title')}
-        subtitle={t('subtitle')}
+        title={seo.heading ?? t('title')}
+        subtitle={seo.intro ?? t('subtitle')}
       />
 
       {/* Services list */}

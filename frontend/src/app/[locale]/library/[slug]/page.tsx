@@ -1,5 +1,5 @@
 import { apiFetchWithLocale } from '@/lib/api';
-import { withRouteMetadata } from '@/lib/seo';
+import { redirectToLocalizedSlug, withRouteMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -52,6 +52,7 @@ export default async function LibraryDetailPage({ params }: Props) {
   const { locale, slug: encodedSlug } = await params;
   const slug = decodeURIComponent(encodedSlug);
   setRequestLocale(locale);
+  await redirectToLocalizedSlug('library', locale, slug);
 
   const t = await getTranslations('library');
   const tCommon = await getTranslations('common');

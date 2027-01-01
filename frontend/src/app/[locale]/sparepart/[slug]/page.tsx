@@ -1,5 +1,5 @@
 import { ProductStructuredData } from '@/components/ui/ProductStructuredData';
-import { withRouteMetadata } from '@/lib/seo';
+import { redirectToLocalizedSlug, withRouteMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
@@ -42,6 +42,7 @@ export default async function SparePartDetailPage({ params }: Props) {
   const { locale, slug: encodedSlug } = await params;
   const slug = decodeURIComponent(encodedSlug);
   setRequestLocale(locale);
+  await redirectToLocalizedSlug('sparepart', locale, slug);
 
   const [t, tCommon, tReviews] = await Promise.all([
     getTranslations('spareParts'),

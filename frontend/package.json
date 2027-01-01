@@ -7,7 +7,8 @@
     "build": "next build && node scripts/copy-standalone-public.mjs",
     "start": "next start --port 3025",
     "lint": "eslint .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test:unit": "bun test tests"
   },
   "dependencies": {
     "@ensotek/core": "workspace:*",

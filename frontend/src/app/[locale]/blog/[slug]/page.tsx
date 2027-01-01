@@ -1,4 +1,4 @@
-import { withRouteMetadata } from '@/lib/seo';
+import { redirectToLocalizedSlug, withRouteMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -39,6 +39,7 @@ export default async function BlogDetailPage({ params }: Props) {
   const { locale, slug: encodedSlug } = await params;
   const slug = decodeURIComponent(encodedSlug);
   setRequestLocale(locale);
+  await redirectToLocalizedSlug('blog', locale, slug);
 
   const [t, tCommon, tReviews] = await Promise.all([
     getTranslations('blog'),

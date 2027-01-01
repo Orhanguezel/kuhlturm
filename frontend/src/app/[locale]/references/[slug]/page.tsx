@@ -1,15 +1,14 @@
 import { notFound } from 'next/navigation';
 import { apiFetchWithLocale } from '@/lib/api';
-import { withRouteMetadata } from '@/lib/seo';
+import { redirectToLocalizedSlug, withRouteMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLink, ArrowLeft } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
-import { getReferenceBySlug, getReferences, parseCustomPageContent } from '@ensotek/core/services';
+import { parseCustomPageContent } from '@ensotek/core/services';
 import type { Reference } from '@ensotek/core/types';
-import { API_BASE_URL } from '@/lib/utils';
 import { resolveMediaUrl } from '@/lib/media';
 import { ReferenceGallery } from '@/components/sections/ReferenceGallery';
 
@@ -35,6 +34,7 @@ export default async function ReferenceDetailPage({ params }: Props) {
   const { locale, slug: encodedSlug } = await params;
   const slug = decodeURIComponent(encodedSlug);
   setRequestLocale(locale);
+  await redirectToLocalizedSlug('references', locale, slug);
 
   const t = await getTranslations('references');
 
@@ -54,11 +54,7 @@ export default async function ReferenceDetailPage({ params }: Props) {
     }));
 
   /* Related references (max 3, excluding self) */
-  const allRefs = await getReferences(API_BASE_URL, {
-    language: locale,
-    is_published: true,
-    limit: 10,
-  }).catch(() => []);
+  const allRefs = (await apiFetchWithLocale<Reference[]>('/references', locale, { params: { is_published: 1, limit: 10 } })) ?? [];
   const related = allRefs.filter((r) => r.slug !== ref.slug).slice(0, 3);
 
   return (
