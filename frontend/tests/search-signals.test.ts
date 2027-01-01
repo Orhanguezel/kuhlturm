@@ -4,6 +4,7 @@ import { defaultLocalePath } from '../src/i18n/default-locale-path';
 import { categoryFilter } from '../src/lib/category-filter';
 import { parseListPageSeo } from '../src/lib/list-page-seo';
 import { localizedSlug } from '../src/lib/localized-slug';
+import { siteVerification } from '../src/lib/site-verification';
 
 test('an address without a language always goes to the same German address', () => {
   assert.equal(defaultLocalePath('/'), '/de');
@@ -50,4 +51,10 @@ test('composed and decomposed umlauts are the same slug', () => {
   const records = { de: [{ id: '1', slug: 'kühlturm'.normalize('NFC') }], en: [{ id: '1', slug: 'cooling-tower' }] };
   assert.equal(localizedSlug(records, 'de', 'kühlturm'.normalize('NFD')), null);
   assert.equal(localizedSlug(records, 'en', 'kühlturm'.normalize('NFD')), 'cooling-tower');
+});
+
+test('ownership codes come from the setting and malformed values are dropped', () => {
+  assert.equal(siteVerification(undefined), undefined);
+  assert.equal(siteVerification({ bing: '"><script>', yandex: 12 }), undefined);
+  assert.deepEqual(siteVerification({ yandex: 'abcdef0123456789' }), { yandex: 'abcdef0123456789' });
 });

@@ -1,6 +1,7 @@
 import { LeadEvents } from '../../../../../packages/shared-ui/public/components/analytics/LeadEvents';
 import { StructuredData } from '@/components/ui/StructuredData';
 import { SITE_URL, getSiteName } from '@/lib/seo';
+import { siteVerification } from '@/lib/site-verification';
 import { ConsentGate } from '../../../../../packages/shared-ui/public/components/analytics/ConsentGate';
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
@@ -94,6 +95,7 @@ export async function generateMetadata({
       description,
       images: ogImages,
     },
+    verification: siteVerification(seo?.site_verification),
     robots:
       seo?.robots != null
         ? {
